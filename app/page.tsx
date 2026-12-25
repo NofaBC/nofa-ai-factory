@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Product } from "@/types/product";
 import { getFeaturedProducts, getPublishedProducts } from "@/lib/firestore";
 import ProductCard from "@/components/ProductCard";
+import FounderVideo from "@/components/FounderVideo";
 
 // Map keywords → emoji for dynamic industry/problem tiles
 const INDUSTRY_ICONS: [string, string][] = [
@@ -154,6 +155,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Founder's Welcome Video ── */}
+      <FounderVideo />
+
       {/* ── Browse by Industry + Business Function ── */}
       {!loading && (industryTiles.length > 0 || problemTiles.length > 0) && (
         <section className="px-4 py-16 sm:px-6 lg:px-8 border-y border-white/[0.04] bg-white/[0.01] space-y-14">
@@ -216,7 +220,8 @@ export default function Home() {
       )}
 
       {/* ── Featured Products ── */}
-      <section className="px-4 py-20 sm:px-6 lg:px-8">
+      {/* id="products" anchors the skip link in FounderVideo */}
+      <section id="products" className="px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="flex items-end justify-between mb-10">
             <div>
